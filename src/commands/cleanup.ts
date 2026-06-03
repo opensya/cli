@@ -7,7 +7,7 @@ import { cleanupOutputDirs } from '../utils/clean-output-dirs';
 export default defineCommand({
   meta: {
     name: 'cleanup',
-    description: 'Clean up generated Opensya files and caches',
+    description: 'Clean up generated OpenSya files and caches',
   },
   async run() {
     const config = await loadConfig();
@@ -17,4 +17,3 @@ export default defineCommand({
     logger.success('Cleanup complete!');
   },
 });
-//#endregion

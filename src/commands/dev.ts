@@ -1,27 +1,27 @@
 import { defineCommand } from 'citty';
-import { run, sharedRunArgs } from '../utils/run';
+import { sharedRunArgs } from '../utils/run';
+import { dev } from '@opensya/core/run/dev';
 
 export default defineCommand({
   meta: {
     name: 'dev',
-    description: 'Run Opensya development server',
+    description: 'Run OpenSya development server',
   },
   args: {
     ...sharedRunArgs,
 
-    watch: {
-      type: 'boolean',
-      alias: 'w',
-      description: 'Watch for changes',
-    },
-
     host: {
       alias: 'h',
       description: 'Host to listen on',
+      type: 'boolean',
     },
   },
 
-  run({ args }) {
-    run('dev', { ...args, watch: true });
+  async run({ args }) {
+    if (args.serverOnly && args.clientOnly) {
+      throw new Error('"serverOnly" and "clientOnly" cannot be used together.');
+    }
+
+    void dev(args);
   },
 });

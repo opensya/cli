@@ -1,32 +1,37 @@
 import { defineConfig } from '@rslib/core';
 
 export default defineConfig({
+  source: {
+    tsconfigPath: './tsconfig.build.json',
+    entry: {
+      index: [
+        './src/**/*.ts',
+        '!./src/**/*.spec.ts',
+        '!./src/**/*.test.ts',
+        '!./src/**/__tests__/**',
+      ],
+    },
+  },
+
   lib: [
     {
-      format: 'cjs',
-      syntax: 'es2020',
       dts: true,
-      autoExternal: {
-        dependencies: true,
-        peerDependencies: true,
-        optionalDependencies: true,
-        devDependencies: true,
-      },
+      bundle: false,
+      format: 'cjs',
     },
   ],
 
   output: {
-    externals: {
-      '@babel/core': '@babel/core',
-      '@babel/parser': '@babel/parser',
-      '@babel/traverse': '@babel/traverse',
-      '@babel/types': '@babel/types',
-      'node:module': 'node:module',
-      module: 'module',
-      fs: 'fs',
-      path: 'path',
-    },
+    target: 'node',
+    cleanDistPath: true,
+    distPath: { root: './dist' },
+    filename: { js: 'src/[name].js' },
+    // copy: [{ from: 'templates', to: 'templates', priority: 50 }],
+  },
 
-    copy: [{ from: 'templates', to: 'templates', priority: 50 }],
+  tools: {
+    rspack: {
+      context: process.cwd(),
+    },
   },
 });

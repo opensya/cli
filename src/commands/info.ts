@@ -11,7 +11,7 @@ import { readPackageJSON } from 'pkg-types';
 export default defineCommand({
   meta: {
     name: 'info',
-    description: 'Get information about Opensya project',
+    description: 'Get information about OpenSya project',
   },
 
   args: {},
@@ -45,13 +45,13 @@ export default defineCommand({
       'Package manager': packageManager ?? 'unknown',
 
       'Opensya/cli version': (await readPackageJSON(cwd)).version,
-      'Opensya version': (await readPackageJSON('@opensya/server')).version,
+      'Opensya Core version': (await readPackageJSON('@opensya/core')).version,
 
       'Nest.js version': (await readPackageJSON('@nestjs/core')).version,
       'Nuxt version': (await readPackageJSON(cwd)).version,
     };
 
-    const docsURL = 'https://opensya.io/docs';
+    const docsURL = 'https://docs.opensya.com';
     const repo = 'opensya/opensya';
 
     const moreInfoObj = {
@@ -62,9 +62,7 @@ export default defineCommand({
 
     logger.info(
       [colors.bgCyanBright(colors.black(' Opensya project info '))].join(' '),
-      {
-        spacing: 1,
-      },
+      { spacing: 1 },
     );
     logger.message('', { spacing: 0 });
 

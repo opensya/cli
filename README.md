@@ -50,7 +50,7 @@ Available templates:
 | `--offline`         | Use local templates only                       |
 | `--prefer-offline`  | Prefer local templates before remote registry  |
 | `--git-init`        | Initialize git repository                      |
-| `--no-install`      | Skip dependency installation                   |
+| `--install`         | Install dependencies after project creation                   |
 | `--shell`           | Start shell in project directory               |
 
 ## Examples

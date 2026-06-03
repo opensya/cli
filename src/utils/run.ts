@@ -1,12 +1,12 @@
-import { start } from '@opensya/server';
+// import { start } from '@opensya/core';
 
 export const sharedRunArgs = {
-  server: {
+  serverOnly: {
     type: 'boolean',
     description: 'Only server',
   },
 
-  client: {
+  clientOnly: {
     type: 'boolean',
     description: 'Only client',
   },
@@ -18,5 +18,5 @@ export function run(
 ) {
   const options = { command, ...args };
 
-  if (!args.client) start(options);
+  // if (!args.client) start(options);
 }

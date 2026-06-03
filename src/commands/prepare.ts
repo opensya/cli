@@ -1,16 +1,21 @@
 import { defineCommand } from 'citty';
-import { run, sharedRunArgs } from '../utils/run';
+import { sharedRunArgs } from '../utils/run';
+import { prepare } from '@opensya/core/run/prepare';
 
 export default defineCommand({
   meta: {
     name: 'prepare',
-    description: 'Prepare Opensya for development/build',
+    description: 'Prepare OpenSya for development/build',
   },
   args: {
     ...sharedRunArgs,
   },
 
   run({ args }) {
-    run('prepare', args);
+    if (args.serverOnly && args.clientOnly) {
+      throw new Error('"serverOnly" and "clientOnly" cannot be used together.');
+    }
+
+    void prepare(args);
   },
 });
