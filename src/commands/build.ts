@@ -1,5 +1,5 @@
 import { defineCommand } from 'citty';
-import { sharedRunArgs } from '../utils/run';
+import { sharedRunArgs } from '../utils/args';
 import { build } from '@opensya/core/run/build';
 
 export default defineCommand({
